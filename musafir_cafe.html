@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musafir Cafe | मुसाफ़िर कैफ़े</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Rozha+One&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f7f3ed;
+            --card-bg: #ffffff;
+            --primary-coffee: #4a3525;
+            --accent-warm: #c88a58;
+            --text-dark: #2c2520;
+            --text-muted: #6b5e54;
+            --shadow: 0 10px 25px rgba(74, 53, 37, 0.08);
+            --border-color: #e5dacd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(247, 243, 237, 0.92);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-family: 'Rozha One', serif;
+            font-size: 1.6rem;
+            color: var(--primary-coffee);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-warm);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 130px 8% 60px;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-family: 'Rozha One', serif;
+            font-size: 3.2rem;
+            color: var(--primary-coffee);
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 500px;
+            font-style: italic;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background-color: var(--primary-coffee);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-warm);
+            transform: translateY(-2px);
+        }
+
+        .hero-img {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-img img {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 6px solid #fff;
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-family: 'Rozha One', serif;
+            font-size: 2.5rem;
+            color: var(--primary-coffee);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* --- STORY SECTION --- */
+        .story-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .story-img {
+            flex: 1;
+        }
+
+        .story-img img {
+            width: 100%;
+            border-radius: 16px;
+            object-fit: cover;
+            max-height: 350px;
+        }
+
+        .story-content {
+            flex: 1;
+        }
+
+        .story-content h3 {
+            font-family: 'Rozha One', serif;
+            font-size: 1.8rem;
+            color: var(--primary-coffee);
+            margin-bottom: 15px;
+        }
+
+        /* --- QUOTES GRID --- */
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .quote-card {
+            background: var(--card-bg);
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .quote-icon {
+            font-size: 2.5rem;
+            color: var(--accent-warm);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .quote-text {
+            font-size: 1rem;
+            color: var(--text-dark);
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .quote-author {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-warm);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- MUSAFIR CORNER (CONTACT/NOTES) --- */
+        .corner-container {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .corner-container textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin: 20px 0;
+            background: var(--bg-color);
+            outline: none;
+            font-size: 0.95rem;
+            resize: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: var(--primary-coffee);
+            color: #d4c5b9;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 10px; }
+            .hero { flex-direction: column; text-align: center; padding-top: 150px; }
+            .hero-text h1 { font-size: 2.2rem; }
+            .story-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="logo">☕ मुसाफ़िर कैफ़े</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#story">Kahani</a></li>
+            <li><a href="#quotes">Quotes</a></li>
+            <li><a href="#corner">Musafir Corner</a></li>
+        </ul>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>"हर मुसाफ़िर की अपनी एक कहानी होती है..."</h1>
+            <p>A space inspired by Divya Prakash Dubey's 'Musafir Cafe' — where coffee meets conversations, freedom, and unpredictable love.</p>
+            <a href="#story" class="btn">Explore The Vibe</a>
+        </div>
+        <div class="hero-img">
+            <!-- Save a cozy coffee gif as 'hero_cafe.gif' in same folder -->
+            <img src="https://musafircafe.shop/wp-content/uploads/2026/07/musafircafe-logo-1.png" alt="Cozy Cafe Vibe GIF">
+        </div>
+    </section>
+
+    <!-- 2. STORY / ABOUT SECTION -->
+    <section id="story">
+        <div class="section-title">
+            <h2>The Story: Sudha & Chander</h2>
+            <p>Do raste, do soch, aur ek adhuri mulakat</p>
+        </div>
+        <div class="story-container">
+            <div class="story-img">
+                <!-- Save a warm aesthetic book/coffee image as 'cozy.gif' or 'story.jpg' -->
+                <img src="https://images.pexels.com/photos/31785817/pexels-photo-31785817/free-photo-of-cozy-reading-with-coffee-and-poetry-book.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="Cozy Book & Coffee">
+            </div>
+            <div class="story-content">
+                <h3>Freedom vs Commitment</h3>
+                <p>Musafir Cafe ek aisi kahani hai jo aaj ke generation ke relationships, live-in arrangements, aur marriage pressure ko bina kisi filter ke dikhati hai.</p>
+                <br>
+                <p><strong>Sudha:</strong> Ek independent ladki jo kisi purane niyam me nahi bandhna chahti.<br>
+                <strong>Chander:</strong> Ek simple software engineer jo stability dhoondhta hai.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. QUOTES SECTION -->
+    <section id="quotes" style="background-color: #f0e8dd;">
+        <div class="section-title">
+            <h2>Lines That Touch The Heart 📖</h2>
+            <p>Divya Prakash Dubey ke iconic quotes</p>
+        </div>
+        <div class="quotes-grid">
+            
+            <div class="quote-card">
+                <div class="quote-icon">“</div>
+                <p class="quote-text">"kuchh log zindagi me iss tarah aate hain ki lagta hai wo hamesha se yahin the, bas rasta bhatak gaye the."</p>
+                <div class="quote-author">- Musafir Cafe</div>
+            </div>
+
+            <div class="quote-card">
+                <div class="quote-icon">“</div>
+                <p class="quote-text">"Pyaar me sabse badi baat hoti hai freedom. Agar wo nahi hai, toh wo rishta nahi bas ek samjhauta hai."</p>
+                <div class="quote-author">- Sudha</div>
+            </div>
+
+            <div class="quote-card">
+                <div class="quote-icon">“</div>
+                <p class="quote-text">"Chai aur purane dost... dono ki warmth zindagi me sabse zaroori hoti hai."</p>
+                <div class="quote-author">- Chander</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. MUSAFIR CORNER (GUESTBOOK) -->
+    <section id="corner">
+        <div class="section-title">
+            <h2>Musafir Corner ✍️</h2>
+            <p>Aap bhi apni koi kahani ya quote chhod ke jaaiye...</p>
+        </div>
+        <div class="corner-container">
+            <h3>Apka Kya Thought Hai?</h3>
+            <textarea placeholder="Write a note, a thought, or your favorite lines from the book..."></textarea>
+            <button class="btn" onclick="alert('Aapka note Musafir Cafe me save ho gaya bhai!')">Leave A Note</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; Inspired by 'Musafir Cafe' by Divya Prakash Dubey. Created for Book Lovers.</p>
+    </footer>
+
+</body>
+</html>
